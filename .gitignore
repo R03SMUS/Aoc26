@@ -23,3 +23,5 @@ erl_crash.dump
 aoc26-*.tar
 
 lib/data/weeks
+
+mise.toml

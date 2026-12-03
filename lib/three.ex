@@ -27,19 +27,42 @@ defmodule Three do
   end
 
   def part2(input) do
-    map =
+    set =
       input
       |> String.trim()
       |> String.split()
       |> Enum.map(
         &(String.graphemes(&1)
-          |> Enum.with_index(fn el, idx -> {idx, el} end)
-          |> Map.new())
+          |> Enum.with_index(fn el, idx -> {idx, el} end))
       )
       |> Enum.with_index(fn el, idx -> {idx, el} end)
-      |> Map.new()
+      |> Enum.map(fn {x, y} ->
+        Enum.map(y, fn {y, el} ->
+          if el == "#" do
+            {x, y}
+          else
+            nil
+          end
+        end)
+      end)
+      |> List.flatten()
+      |> Enum.filter(& &1)
+      |> Enum.into(MapSet.new())
 
-    map |> build_new()
+    Enum.map(set, fn {x1, y1} = p1 ->
+      Enum.map(set, fn {x2, y2} = p2 ->
+        dx = x2 - x1
+        dy = y2 - y1
+
+        p1 != p2 and
+          MapSet.member?(set, {x1 - dy, y1 + dx}) and
+          MapSet.member?(set, {x2 - dy, y2 + dx})
+      end)
+    end)
+    |> List.flatten()
+    |> Enum.filter(& &1)
+    |> Enum.count()
+    |> div(4)
   end
 
   def check(x, y, map) do
@@ -61,58 +84,22 @@ defmodule Three do
     end
   end
 
-  def build_new(map) do
-    #  |
-    length_vertical = (Map.keys(map) |> length()) - 1
+  def check2(x, y, map) do
+    remaining_x = (Map.keys(map) |> length()) - x - 1
+    remaining_y = (Map.keys(map[x]) |> length()) - y - 1
+    min = min(remaining_x, remaining_y)
 
-    # ---
-    length_horizontal = (Map.keys(map[0]) |> length()) - 1
-
-    x0 =
-      Enum.map(map, fn {n, keys} ->
-        keys
-        |> Enum.reject(fn
-          {_, "."} -> true
-          {_, "#"} -> false
-        end)
-        |> Map.new(fn x -> {n, x} end)
-        |> dbg()
+    if min != 0 do
+      Enum.map(1..min, fn delta ->
+        map[x][y] == "#" and
+          map[x + delta][y] == "#" and
+          map[x][y + delta] == "#" and
+          map[x + delta][y + delta] == "#"
       end)
-
-    x1 =
-      Enum.map(map, fn {n, keys} ->
-        keys
-        |> Enum.reject(fn
-          {_, "."} -> true
-          {_, "#"} -> false
-        end)
-        |> Enum.map(fn {idx, _} -> {n, "#"} end)
-        |> Map.new()
-      end)
-
-    x2 =
-      Enum.map(map, fn {n, keys} ->
-        keys
-        |> Enum.reject(fn
-          {_, "."} -> true
-          {_, "#"} -> false
-        end)
-        |> Enum.map(fn {idx, _} -> {length_vertical - n, "#"} end)
-        |> Map.new()
-      end)
-
-    x3 =
-      Enum.map(map |> Map.keys(), fn key ->
-        map[key]
-        |> Enum.reject(fn
-          {_, "."} -> true
-          {_, "#"} -> false
-        end)
-        |> Enum.map(fn {idx, _} -> {length_horizontal - idx, "#"} end)
-        |> Map.new()
-      end)
-
-    # {, x1, x2, x3}
-    x0
+      |> Enum.filter(& &1)
+      |> Enum.count()
+    else
+      0
+    end
   end
 end
