@@ -7,7 +7,6 @@ defmodule Two do
     sort_map = %{114 => 1, 118 => 2, 98 => 3, 103 => 4, 121 => 5, 111 => 6}
 
     input
-    |> String.trim()
     |> String.to_charlist()
     |> Enum.frequencies()
     |> Enum.sort(fn {el1, _}, {el2, _} -> sort_map[el1] <= sort_map[el2] end)
@@ -31,7 +30,7 @@ defmodule Two do
       118 => %{114 => 1, 111 => 2, 121 => 3, 103 => 4, 98 => 5, 118 => 6}
     }
 
-    String.trim(input)
+    input
     |> String.to_charlist()
     |> Enum.reduce({114, 0}, fn el, {curr, acc} ->
       {el, dist[curr][el] + acc}

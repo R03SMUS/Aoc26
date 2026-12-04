@@ -3,7 +3,6 @@ defmodule Three do
   def part1(input) do
     map =
       input
-      |> String.trim()
       |> String.split()
       |> Enum.map(
         &(String.graphemes(&1)
@@ -29,7 +28,6 @@ defmodule Three do
   def part2(input) do
     set =
       input
-      |> String.trim()
       |> String.split()
       |> Enum.map(
         &(String.graphemes(&1)

@@ -13,8 +13,7 @@ defmodule One do
 
   def freq(input) do
     input
-    |> String.trim()
-    |> String.split("\n")
+    |> String.split()
     |> Enum.frequencies()
     |> Enum.to_list()
   end

@@ -1,7 +1,6 @@
 defmodule Four do
   def part1(input) do
     input
-    |> String.trim()
     |> String.split()
     |> Enum.map(fn code ->
       min_string(code |> String.graphemes(), 1)
@@ -11,7 +10,6 @@ defmodule Four do
 
   def part2(input) do
     input
-    |> String.trim()
     |> String.split()
     |> Enum.join()
     |> String.graphemes()
