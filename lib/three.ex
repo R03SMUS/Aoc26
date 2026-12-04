@@ -1,5 +1,5 @@
 defmodule Three do
-  # In a hurry, this works, is very very very very uglt to look at, will refactor maybe, when i have time.
+  # In a hurry, this works, is very very very very uglt to look at, will (not lol) refactor maybe, when i have time.
   def part1(input) do
     map =
       input
