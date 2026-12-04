@@ -3,7 +3,7 @@ defmodule Four do
     input
     |> String.split()
     |> Enum.map(fn code ->
-      min_string(code |> String.graphemes(), 1)
+      min_string(String.graphemes(code), 1)
     end)
     |> Enum.sum()
   end
