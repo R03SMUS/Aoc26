@@ -12,8 +12,11 @@ defmodule Aoc26 do
   def time_current() do
     ["one", "two", "three", "four"]
     |> Enum.map(fn day -> timer(day) end)
-    |> tap(fn _ -> IO.puts("Part1 - Part2") end)
-    |> Enum.map(fn {part1, part2} -> IO.puts("#{part1} ms #{part2} ms") end)
+    |> tap(fn _ ->
+      IO.puts("| Part 1 | Part 2 |")
+      IO.puts("| --- | --- |")
+    end)
+    |> Enum.map(fn {part1, part2} -> IO.puts("| #{part1} ms | #{part2} ms |") end)
 
     :ok
   end
