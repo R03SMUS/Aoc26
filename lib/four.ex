@@ -10,8 +10,7 @@ defmodule Four do
 
   def part2(input) do
     input
-    |> String.split()
-    |> Enum.join()
+    |> String.replace("\n", "")
     |> String.graphemes()
     |> min_string(1)
   end
