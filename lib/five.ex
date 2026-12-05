@@ -46,8 +46,7 @@ defmodule Five do
     |> String.split()
     |> Enum.map(fn line ->
       line
-      |> String.replace("[", "")
-      |> String.replace("]", "")
+      |> String.replace(~r"\[|\]", "")
       |> op()
     end)
   end
@@ -99,7 +98,7 @@ defmodule Five do
 
   def permutations(_list, 0), do: [[]]
 
-  def permutations(list, k) when k > 0 do
+  def permutations(list, k) do
     for elem <- list, rest <- permutations(list, k - 1) do
       [elem | rest]
     end
