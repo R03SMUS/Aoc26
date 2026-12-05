@@ -66,12 +66,12 @@ defmodule Five do
         fn current -> current |> Integer.digits(8) |> Integer.undigits() end
 
       "bksp" ->
-        fn current -> current |> Integer.digits() |> Enum.drop(-1) |> Integer.undigits() end
+        fn current -> div(current, 10) end
 
       new_operation ->
         case String.split(new_operation, "->") do
           [first, second] ->
-            [first, second] = Enum.map([first, second], fn x -> String.to_integer(x) end)
+            [first, second] = Enum.map([first, second], &String.to_integer/1)
 
             fn current ->
               current
