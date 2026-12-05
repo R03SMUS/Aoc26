@@ -18,6 +18,7 @@ defmodule Five do
 
     :ets.tab2list(:memo)
     |> Enum.sum_by(fn {n} -> n end)
+    |> tap(fn _ -> :ets.delete(:memo) end)
   end
 
   def all(operations, current_number) do
@@ -53,10 +54,12 @@ defmodule Five do
   def op(operation) do
     case operation do
       "/" <> op ->
-        fn current -> div(current, String.to_integer(op)) end
+        amount = String.to_integer(op)
+        fn current -> div(current, amount) end
 
       "*" <> amount ->
-        fn current -> current * String.to_integer(amount) end
+        amount = String.to_integer(amount)
+        fn current -> current * amount end
 
       "oct" ->
         fn current -> current |> Integer.digits(8) |> Integer.undigits() end
@@ -83,7 +86,8 @@ defmodule Five do
             end
 
           [amount] ->
-            fn current -> current * 10 + String.to_integer(amount) end
+            amount = String.to_integer(amount)
+            fn current -> current * 10 + amount end
         end
     end
   end
