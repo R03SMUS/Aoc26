@@ -10,7 +10,7 @@ defmodule Aoc26 do
   end
 
   def time_current() do
-    ["one", "two", "three", "four"]
+    ["one", "two", "three", "four", "five"]
     |> Enum.map(fn day -> timer(day) end)
     |> tap(fn _ ->
       IO.puts("| Part 1 | Part 2 |")
