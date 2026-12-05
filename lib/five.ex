@@ -22,10 +22,11 @@ defmodule Five do
   end
 
   def all(operations, current_number) do
-    Enum.map(operations, fn op -> op.(current_number) end)
-    |> Enum.each(fn new_number ->
-      if new_number <= 9999 do
-        if :ets.insert_new(:memo, {new_number}), do: all(operations, new_number)
+    Enum.each(operations, fn op ->
+      new_number = op.(current_number)
+
+      if new_number <= 9999 && :ets.insert_new(:memo, {new_number}) do
+        all(operations, new_number)
       end
     end)
   end
